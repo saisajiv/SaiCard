@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saisajiv — About Me</title>
+<meta name="description" content="Saisajiv's card: about me, my apps, Apple Wallet and Google Wallet passes.">
+<meta name="theme-color" content="#05070f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SaiCard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saisajiv — About Me">
+<meta property="og:description" content="My apps, my wallet passes, all in one card.">
+<meta property="og:url" content="https://saisajiv.github.io/SaiCard/">
+<meta property="og:image" content="https://saisajiv.github.io/SaiCard/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{--ink:#f2f6ff;--dim:#9db4d8;--blue:#0a4d8c;--sky:#1b9bd8;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);min-height:100dvh;
+background:#05070f;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:26px 26px}
+.phone{max-width:430px;margin:0 auto;padding:26px 18px 46px;
+background:linear-gradient(180deg,rgba(24,38,74,.92),rgba(10,14,30,.96));border:1px solid rgba(255,255,255,.12);
+border-radius:44px;margin-top:18px;margin-bottom:18px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+@media(max-width:470px){.phone{border-radius:0;margin:0;min-height:100dvh}}
+.statusbar{display:flex;justify-content:space-between;color:var(--dim);font-weight:700;font-size:.92rem;padding:2px 8px 16px}
+.about{background:linear-gradient(160deg,#0d5aa8,#073a6e);border-radius:34px;padding:34px 26px 28px;text-align:center;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(10,77,140,.45)}
+.avatar{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:800;
+background:linear-gradient(145deg,#35d0ff,#2456c9);border:4px solid rgba(255,255,255,.35)}
+.about h1{margin:0;font-size:2.1rem;letter-spacing:-.02em}
+.about .tag{color:#bfe0ff;margin:6px 0 0;font-weight:600}
+.facts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.fact{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 14px;font-weight:700;font-size:.92rem}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.wbtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px;padding:15px 8px;font:inherit;font-weight:800;
+font-size:.98rem;text-decoration:none;cursor:pointer;border:0}
+.wbtn.apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.wbtn.google{background:#fff;color:#1f1f1f}
+.pill{background:linear-gradient(90deg,#1787c4,#1b9bd8);border-radius:99px;text-align:center;font-weight:800;font-size:1.12rem;
+padding:16px;margin:22px 0 16px;box-shadow:0 14px 34px rgba(27,155,216,.35)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
+.app{text-align:center;text-decoration:none;color:var(--ink)}
+.app img{width:64px;height:64px;border-radius:18px;display:block;margin:0 auto 6px;background:#141b31;
+box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .15s}
+.app:active img{transform:scale(.92)}
+.app span{font-size:.8rem;font-weight:700;color:var(--dim)}
+.share{width:100%;background:#fff;color:#111;border:0;border-radius:99px;padding:17px;font:inherit;font-weight:800;font-size:1.05rem;
+margin-top:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.share small{font-weight:700;color:#555}
+.qrbox{text-align:center;margin-top:24px;color:var(--dim);font-weight:600}
+#qr{display:inline-block;background:#fff;border-radius:18px;padding:12px;margin-bottom:8px}
+#qr svg{width:150px;height:150px;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141b31;border:1px solid rgba(255,255,255,.2);
+border-radius:99px;padding:13px 24px;font-weight:700;box-shadow:0 16px 44px rgba(0,0,0,.5);z-index:20;max-width:92vw;text-align:center}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span id="clock">--:--</span><span>📶 5G 🔋</span></div>
+
+  <section class="about">
+    <div class="avatar">S</div>
+    <h1>Saisajiv</h1>
+    <p class="tag">App maker · Game builder · Class 7B</p>
+    <div class="facts">
+      <span class="fact">🎮 Roblox: SSgamer340</span>
+      <span class="fact">💻 GitHub: saisajiv</span>
+      <span class="fact">♟️ Lichess: Saisajiv</span>
+      <span class="fact">🇸🇬 Singapore</span>
+    </div>
+    <div class="wallet">
+      <a class="wbtn apple" href="Saisajiv.pkpass"> Add to Apple Wallet</a>
+      <a class="wbtn google" id="googleWalletBtn" href="#" target="_blank" rel="noopener">Add to Google Wallet</a>
+    </div>
+  </section>
+
+  <div class="pill">All my apps — tap an icon</div>
+  <nav class="apps" id="apps"></nav>
+
+  <button class="share" id="shareGoogle">Share <small>with Google</small></button>
+  <button class="share" id="shareApple">Share <small>with Apple</small></button>
+
+  <div class="qrbox">
+    <div id="qr"></div>
+    <div>Scan to open my card</div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const APPS=[
+['Home Hub','https://saisajiv.github.io/HomeHub/'],
+['PianoDOCO','https://saisajiv.github.io/PianoDOCO/'],
+['RadioWave','https://saisajiv.github.io/RadioWave/'],
+['PadControl','https://saisajiv.github.io/PadControl/'],
+['BeatMaker','https://saisajiv.github.io/BeatMaker/'],
+['FlightFinder','https://saisajiv.github.io/FlightFinder/'],
+['Math Rush','https://saisajiv.github.io/MathRush/'],
+['Pixelation','https://saisajiv.github.io/Pixelation/']];
+const grid=$('apps');
+for(const[name,url]of APPS){
+const a=document.createElement('a');a.className='app';a.href=url;
+a.innerHTML=`<img src="${url}icon-512.png" alt="${name} icon" loading="lazy"><span>${name}</span>`;
+grid.append(a)}
+const gh=document.createElement('a');gh.className='app';gh.href='https://github.com/saisajiv';
+gh.innerHTML=`<img src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub icon" style="background:#fff;padding:10px"><span>My GitHub</span>`;
+grid.append(gh);
+function tick(){const d=new Date();
+$('clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'')}
+tick();setInterval(tick,20000);
+try{const qr=qrcode(0,'M');qr.addData(location.origin+location.pathname);qr.make();
+$('qr').innerHTML=qr.createSvgTag({cellSize:5,margin:0})}catch{}
+let toastTimer=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;
+clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3600)}
+async function shareCard(){
+const data={title:'Saisajiv — About Me',text:'Check out my card: my apps and wallet passes!',url:location.href};
+if(navigator.share){try{await navigator.share(data);return}catch{}}
+try{await navigator.clipboard.writeText(location.href);toast('Link copied — paste it anywhere 📋')}
+catch{toast(location.href)}}
+$('shareGoogle').onclick=shareCard;
+$('shareApple').onclick=shareCard;
+$('googleWalletBtn').addEventListener('click',e=>{
+if($('googleWalletBtn').getAttribute('href')==='#'){
+e.preventDefault();
+toast('Google Wallet pass is being set up — use Apple Wallet or share the card for now')}});
+</script>
+</body></html>
